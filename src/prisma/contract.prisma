@@ -4,23 +4,135 @@ capabilities {
   +postgres18
   +postgresDriver
 }
-
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+  FAILED
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum PaymentStatus {
+  PENDING
+  SUCCESSFUL
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CARD
+  BANK_TRANSFER
+}
+
+enum ReservationStatus {
+  ACTIVE
+  RELEASED
+  CONSUMED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+
+  orders    Order[]
+
+  @@map("users")
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id         Int      @id @default(autoincrement())
+  name       String
+  price      NumericBigNumber(12,2)
+  stock      Int      @default(0)
+  categoryId Int
+
+  category   Category @relation(fields: [categoryId], references: [id])
+  orderItems OrderItem[]
+  reservations InventoryReservation[]
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @onUpdate(now())
+
+  @@index([categoryId])
+  @@map("products")
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  userId    Int
+  status    OrderStatus @default(PENDING)
+  total     NumericBigNumber(12, 2)
+
+  user      User        @relation(fields: [userId], references: [id])
+  items     OrderItem[]
+  payments  Payment[]
+  reservations InventoryReservation[]
+
+  idempotencyKey String @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @onUpdate(now())
+
+  @@index([userId, status, createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  unitPrice NumericBigNumber(12,2)
+
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@unique([orderId, productId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Payment {
+  id            Int           @id @default(autoincrement())
+  orderId       Int
+  amount        NumericBigNumber(12,2)
+  status        PaymentStatus @default(PENDING)
+  method        PaymentMethod
+  transactionId String?       @unique
+
+  order         Order         @relation(fields: [orderId], references: [id])
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @onUpdate(now())
+
+  @@index([orderId, status])
+  @@map("payments")
+}
+
+model InventoryReservation {
+  id        Int               @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  status    ReservationStatus @default(ACTIVE)
+
+  order     Order             @relation(fields: [orderId], references: [id])
+  product   Product           @relation(fields: [productId], references: [id])
+
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @onUpdate(now())
+
+  @@unique([orderId, productId])
+  @@index([productId, status])
+  @@map("inventory_reservations")
 }
