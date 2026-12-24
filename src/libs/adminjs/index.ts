@@ -1,9 +1,14 @@
 import AdminJS, {DefaultAuthProvider} from "adminjs";
 import AdminJSExpress from "@adminjs/express";
+import AdminJSPrisma from "@adminjs/prisma";
 import {dark, light, noSidebar} from "@adminjs/themes";
-import {User} from "#src/services/user/entities.js";
+import {db} from "#src/prisma/db.js";
 import "dotenv/config.js";
 import process from "process";
+
+// Register Prisma adapter
+AdminJS.registerAdapter({Resource: AdminJSPrisma.Resource, Database: AdminJSPrisma.Database});
+
 const authenticate: DefaultAuthProvider["authenticate"] = async (data: {email: string; password: string}, ctx: any) => {
   const envUsername = process.env.ADMIN_PANEL_USERNAME;
   const envPass = process.env.ADMIN_PANEL_PASS;
@@ -16,14 +21,18 @@ const authProvider = new DefaultAuthProvider({
   // @ts-ignore
   componentLoader: () => {}
 });
-// AdminJS.registerAdapter({});
 
 const admin = new AdminJS({
-  resources: [User],
+  resources: [
+    {
+      resource: db,
+      options: {}
+    }
+  ],
   defaultTheme: dark.id,
   availableThemes: [dark, light, noSidebar],
   branding: {
-    companyName: "EphemChat"
+    companyName: "Ecommerce"
   }
 });
 

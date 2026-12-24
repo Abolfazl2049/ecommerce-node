@@ -6,8 +6,8 @@ const swaggerData = {
 
   info: {
     version: "1.0.0",
-    title: "Ephem Chat Backend",
-    description: "API documentation for Ephem Chat Backend"
+    title: "Ecommerce Node",
+    description: "API documentation for Ecommerce Node"
   },
   host: `localhost:${APP_PORT}`,
   basePath: "/",

@@ -1,5 +1,5 @@
 {
-  "name": "ephem-chat",
+  "name": "ecommerce-node",
   "version": "1.0.0",
   "description": "",
   "main": "dist/src/app.js",
@@ -50,17 +50,6 @@
     "temporal-polyfill": "^1.0.8"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "@types/express-form-data": "^2.0.5",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^26.6.12",
-    "@types/passport-jwt": "^4.0.2",
-    "@types/swagger-ui-express": "^4.1.8",
-    "prisma": "^8.0.1",
-    "terser": "^5.51.4",
-    "tsx": "^4.23.16",
-    "typescript": "^7.1.2",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@semantic-release/changelog": "^8.0.0",
@@ -68,8 +57,19 @@
     "@semantic-release/git": "^12.0.0",
     "@semantic-release/github": "^13.0.2",
     "@semantic-release/npm": "^14.0.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/express-form-data": "^2.0.5",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "@types/passport-jwt": "^4.0.2",
+    "@types/swagger-ui-express": "^4.1.8",
+    "husky": "^9.1.7",
+    "prisma": "^8.0.1",
     "semantic-release": "^26.0.3",
-    "husky": "^9.1.7"
+    "terser": "^5.51.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "imports": {
     "#src/*": "./dist/src/*",
