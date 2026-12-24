@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
-const fs = require("fs");
-const path = require("path");
+import fs from "fs";
+import path from "path";
 
-const packageJson = require("../package.json");
+const packageJson = await import("../package.json");
 const version = packageJson.version;
 
 const constantsPath = path.join(__dirname, "../src/config/version.ts");
