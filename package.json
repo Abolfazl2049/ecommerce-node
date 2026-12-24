@@ -60,11 +60,24 @@
     "prisma": "^8.0.1",
     "terser": "^5.51.4",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/exec": "^8.0.1",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@semantic-release/npm": "^14.0.1",
+    "semantic-release": "^26.0.3",
+    "husky": "^9.1.7"
   },
   "imports": {
     "#src/*": "./dist/src/*",
     "#root/*": "./dist/*",
     "#services/*": "./dist/src/services/*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Abolfazl2049/ecommerace-node"
   }
 }
