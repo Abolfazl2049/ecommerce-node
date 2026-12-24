@@ -3,6 +3,7 @@ import generateSwagger from "swagger-autogen";
 
 const swaggerData = {
   swagger: "2.0",
+
   info: {
     version: "1.0.0",
     title: "Ephem Chat Backend",
