@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/Abolfazl2049/ecommerace-node/compare/v1.0.0...v1.0.1) (2026-12-29)
+
+### Bug Fixes
+
+* update project name and description in swagger and package files ([6f4a2e4](https://github.com/Abolfazl2049/ecommerace-node/commit/6f4a2e4bf459116f11bdcdafd6b73347aa276a90))
+
 # 1.0.0 (2026-12-24)
 
 ### Bug Fixes
