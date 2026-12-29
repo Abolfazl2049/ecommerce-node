@@ -20,7 +20,7 @@
   "license": "ISC",
   "dependencies": {
     "@adminjs/express": "^6.1.1",
-    "@adminjs/prisma": "^5.0.4",
+    "@adminjs/prisma": "https://github.com/Abolfazl2049/adminjs-prisma.git",
     "@adminjs/themes": "^1.0.1",
     "@prisma/orm-family-sql": "^8.0.1",
     "@prisma/orm-framework": "^8.0.1",

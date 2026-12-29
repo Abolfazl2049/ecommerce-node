@@ -1,13 +1,14 @@
 import AdminJS, {DefaultAuthProvider} from "adminjs";
 import AdminJSExpress from "@adminjs/express";
-import AdminJSPrisma from "@adminjs/prisma";
+import {createPrisma8Adapter} from "@adminjs/prisma/prisma8";
 import {dark, light, noSidebar} from "@adminjs/themes";
-import {db} from "#src/prisma/db.js";
+import {contract, db} from "#src/prisma/db.js";
 import "dotenv/config.js";
 import process from "process";
 
-// Register Prisma adapter
-AdminJS.registerAdapter({Resource: AdminJSPrisma.Resource, Database: AdminJSPrisma.Database});
+const {Database, Resource, getModelByName} = createPrisma8Adapter(contract);
+
+AdminJS.registerAdapter({Database, Resource});
 
 const authenticate: DefaultAuthProvider["authenticate"] = async (data: {email: string; password: string}, ctx: any) => {
   const envUsername = process.env.ADMIN_PANEL_USERNAME;
@@ -25,7 +26,31 @@ const authProvider = new DefaultAuthProvider({
 const admin = new AdminJS({
   resources: [
     {
-      resource: db,
+      resource: {model: getModelByName("Category"), client: db},
+      options: {}
+    },
+    {
+      resource: {model: getModelByName("InventoryReservation"), client: db},
+      options: {}
+    },
+    {
+      resource: {model: getModelByName("OrderItem"), client: db},
+      options: {}
+    },
+    {
+      resource: {model: getModelByName("Order"), client: db},
+      options: {}
+    },
+    {
+      resource: {model: getModelByName("Payment"), client: db},
+      options: {}
+    },
+    {
+      resource: {model: getModelByName("Product"), client: db},
+      options: {}
+    },
+    {
+      resource: {model: getModelByName("User"), client: db},
       options: {}
     }
   ],

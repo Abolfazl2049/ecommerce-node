@@ -44,5 +44,7 @@ app.use(router);
 app.use(errorHandler);
 
 // app listen
-server.listen(APP_PORT, () => {});
+server.listen(APP_PORT, () => {
+  console.log(`App running at http://localhost:${APP_PORT}`);
+});
 export {app, server};
