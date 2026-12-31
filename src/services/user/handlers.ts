@@ -1,12 +1,21 @@
 import {RequestHandler} from "express";
-import {User} from "./entities.js";
+import {db} from "#src/prisma/index.js";
 
 const getMyProfile: RequestHandler = async (req, res, next) => {
   try {
-    const user = await User.findByPk(req.user as Identifier);
+    const userId = Number(req.user);
+
+    if (!Number.isInteger(userId)) {
+      res.sendStatus(401);
+      return;
+    }
+
+    const user = await db.orm.public.User.where({id: userId}).first();
+
     res.json(user);
   } catch (err) {
     next(err);
   }
 };
+
 export {getMyProfile};
