@@ -7,10 +7,10 @@ import {router} from "./router.js";
 import swaggerUi from "swagger-ui-express";
 import {admin, adminRouter} from "./libs/adminjs/index.js";
 import {applyLimiter} from "./libs/limiter/index.js";
-import routeProtector from "./gears/route-protector.js";
 import {requestLogger} from "./gears/logger.js";
 import {APP_PORT} from "./services/shared/constants/index.js";
 import "./libs/cron/index.js";
+import routeProtector from "./gears/route-protector.js";
 
 const app = express();
 const server = http.createServer(app);
@@ -34,8 +34,8 @@ app.use(express.static("public"));
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerJsonFilePath.default || swaggerJsonFilePath));
 
 // custom middlewares
-app.use(routeProtector);
 app.use(requestLogger);
+app.use(routeProtector);
 
 // app router
 app.use(router);
