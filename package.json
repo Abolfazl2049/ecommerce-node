@@ -36,6 +36,7 @@
     "express-form-data": "^3.0.1",
     "express-formidable": "^1.2.0",
     "express-rate-limit": "^8.7.6",
+    "express-route-meta": "^1.1.0",
     "express-session": "^1.19.0",
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
