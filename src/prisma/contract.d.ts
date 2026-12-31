@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'591ef79e502362a5b5ab484ef7e1d6d2ba957378babe9c1b4d5a0b9480e248dc'>;
+  StorageHashBase<'e4c8109d6b0bbc909e82c04a6f38efdfc52cfc913f846d913cf3ff6f3341476c'>;
 export type ExecutionHash =
   ExecutionHashBase<'4051c6fede0083f15a01718afec02d6a6c620ab0afd2250b519f91968fbbba91'>;
 export type ProfileHash =
@@ -448,6 +448,8 @@ export namespace Models {
     email: FieldOutputTypes['public']['User']['email'];
     id: FieldOutputTypes['public']['User']['id'];
     name: FieldOutputTypes['public']['User']['name'];
+    passwordHash: FieldOutputTypes['public']['User']['passwordHash'];
+    passwordSalt: FieldOutputTypes['public']['User']['passwordSalt'];
     orders: public_Order[];
     readonly [RelationKeys]?: 'orders';
   };
@@ -989,6 +991,18 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly passwordHash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly passwordSalt: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [{ readonly columns: readonly ['email'] }];
@@ -1511,6 +1525,14 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly passwordHash: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly passwordSalt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
             };
             readonly relations: {
               readonly orders: {
@@ -1533,6 +1555,8 @@ type ContractBase = Omit<
                 readonly email: { readonly column: 'email' };
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
+                readonly passwordHash: { readonly column: 'passwordHash' };
+                readonly passwordSalt: { readonly column: 'passwordSalt' };
               };
             };
           };

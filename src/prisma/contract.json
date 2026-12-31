@@ -841,6 +841,20 @@
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
+              },
+              "passwordHash": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "passwordSalt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -873,6 +887,12 @@
                 },
                 "name": {
                   "column": "name"
+                },
+                "passwordHash": {
+                  "column": "passwordHash"
+                },
+                "passwordSalt": {
+                  "column": "passwordSalt"
                 }
               },
               "namespaceId": "public",
@@ -1578,6 +1598,16 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "passwordHash": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "passwordSalt": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 }
               },
               "foreignKeys": [],
@@ -1636,7 +1666,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "591ef79e502362a5b5ab484ef7e1d6d2ba957378babe9c1b4d5a0b9480e248dc"
+    "storageHash": "e4c8109d6b0bbc909e82c04a6f38efdfc52cfc913f846d913cf3ff6f3341476c"
   },
   "execution": {
     "executionHash": "4051c6fede0083f15a01718afec02d6a6c620ab0afd2250b519f91968fbbba91",

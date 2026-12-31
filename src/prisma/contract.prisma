@@ -30,12 +30,14 @@ enum ReservationStatus {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String   @unique
-  createdAt DateTime @default(now())
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String   @unique
+  passwordHash  String
+  passwordSalt  String
+  createdAt     DateTime @default(now())
 
-  orders    Order[]
+  orders        Order[]
 
   @@map("users")
 }
