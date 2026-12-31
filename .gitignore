@@ -11,3 +11,4 @@ media
 app.db
 node_modules/
 dist/
+*.pem
